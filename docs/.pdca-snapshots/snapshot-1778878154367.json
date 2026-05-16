@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-05-15T20:49:14.364Z",
+  "reason": "compaction",
+  "status": {
+    "version": "2.0",
+    "lastUpdated": "2026-05-15T12:46:21.072Z",
+    "activeFeatures": [
+      "create-pass",
+      "validate-pass",
+      "functions",
+      "firebase"
+    ],
+    "primaryFeature": "create-pass",
+    "features": {
+      "create-pass": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-05-15T12:36:28.573Z",
+          "lastUpdated": "2026-05-15T12:36:28.573Z"
+        },
+        "lastFile": "M:\\MyProject777\\1004pass\\supabase\\functions\\create-pass\\index.ts"
+      },
+      "validate-pass": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-05-15T12:36:37.203Z",
+          "lastUpdated": "2026-05-15T12:36:37.203Z"
+        },
+        "lastFile": "M:\\MyProject777\\1004pass\\supabase\\functions\\validate-pass\\index.ts"
+      },
+      "functions": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-05-15T12:41:37.578Z",
+          "lastUpdated": "2026-05-15T12:41:37.578Z"
+        },
+        "lastFile": "M:\\MyProject777\\1004pass\\firebase\\functions\\src\\index.ts"
+      },
+      "firebase": {
+        "phase": "do",
+        "phaseNumber": 3,
+        "matchRate": null,
+        "iterationCount": 0,
+        "requirements": [],
+        "documents": {},
+        "timestamps": {
+          "started": "2026-05-15T12:46:21.071Z",
+          "lastUpdated": "2026-05-15T12:46:21.071Z"
+        },
+        "lastFile": "M:\\MyProject777\\1004pass\\firebase\\seed_data.js"
+      }
+    },
+    "pipeline": {
+      "currentPhase": 1,
+      "level": "Dynamic",
+      "phaseHistory": []
+    },
+    "session": {
+      "startedAt": "2026-05-15T12:31:58.970Z",
+      "onboardingCompleted": false,
+      "lastActivity": "2026-05-15T12:46:21.072Z"
+    },
+    "history": [
+      {
+        "timestamp": "2026-05-15T12:36:28.574Z",
+        "feature": "create-pass",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-05-15T12:36:37.203Z",
+        "feature": "validate-pass",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-05-15T12:41:37.578Z",
+        "feature": "functions",
+        "phase": "do",
+        "action": "updated"
+      },
+      {
+        "timestamp": "2026-05-15T12:46:21.071Z",
+        "feature": "firebase",
+        "phase": "do",
+        "action": "updated"
+      }
+    ]
+  }
+}

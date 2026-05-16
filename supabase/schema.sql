@@ -1,0 +1,2 @@
+-- 이 파일은 참고용입니다. Firebase로 전환 후 Firestore를 사용합니다.
+-- 실제 스키마는 firestore/firestore_schema.md 를 참고하세요.

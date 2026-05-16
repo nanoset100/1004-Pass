@@ -1,0 +1,40 @@
+# Firebase - 민감한 키 파일
+firebase/node_modules/
+firebase/functions/node_modules/
+firebase/functions/lib/
+firebase/serviceAccountKey.json
+firebase/.firebase/
+
+# 환경 변수 (API 키 포함)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Firebase 앱 설정 (API Key 포함)
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+
+# Flutter - user app
+sinan_pass_user/build/
+sinan_pass_user/.dart_tool/
+sinan_pass_user/.flutter-plugins
+sinan_pass_user/.flutter-plugins-dependencies
+sinan_pass_user/.packages
+sinan_pass_user/pubspec.lock
+
+# Flutter - driver app
+sinan_pass_driver/build/
+sinan_pass_driver/.dart_tool/
+sinan_pass_driver/.flutter-plugins
+sinan_pass_driver/.flutter-plugins-dependencies
+sinan_pass_driver/.packages
+sinan_pass_driver/pubspec.lock
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+
+# OS
+.DS_Store
+Thumbs.db
