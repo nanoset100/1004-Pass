@@ -71,7 +71,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         createdAt: DateTime.now(),
       );
 
-      if (mounted) context.go('/qr', extra: pass);
+      if (mounted) context.pushReplacement('/qr', extra: pass);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

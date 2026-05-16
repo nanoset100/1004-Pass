@@ -1,8 +1,64 @@
 {
-  "sessionCount": 7,
+  "sessionCount": 8,
   "lastSession": {
     "startedAt": "2026-05-16T03:30:10.790Z",
     "platform": "claude",
-    "level": "Starter"
+    "level": "Dynamic"
+  },
+  "project": {
+    "name": "신안 패스",
+    "stack": "Flutter Android + Firebase Cloud Functions v1 + Firestore",
+    "firebase_project": "pass-513be",
+    "region": "us-central1",
+    "auth": "Kakao OAuth → Firebase Custom Token (signInWithCustomToken)",
+    "github": "https://github.com/nanoset100/1004-Pass"
+  },
+  "resolved_issues": [
+    {
+      "issue": "createPass UNAUTHENTICATED",
+      "solution": "onCall → onRequest 변환 + admin.auth().verifyIdToken() 직접 사용 + Flutter에서 http.post + Bearer 토큰",
+      "note": "실제 원인은 signInWithCustomToken 직후 stale 토큰 타이밍 문제였을 가능성 높음. getIdToken(true) 강제 갱신이 핵심."
+    },
+    {
+      "issue": "QR 화면 뒤로가기 안 됨 / 앱 재실행 시 QR부터 시작",
+      "solution": "payment_screen.dart: context.go('/qr') → context.pushReplacement('/qr')",
+      "note": "go()는 스택 전체를 비움. 결제완료→결과화면 패턴은 항상 pushReplacement 사용"
+    }
+  ],
+  "lessons_learned": [
+    {
+      "principle": "사용자 보고 먼저 검증",
+      "detail": "X가 안 된다 → 즉시 코드 수정 금지. 정확히 어느 화면에서 어떤 동작을 했는지 스크린샷으로 확인 먼저."
+    },
+    {
+      "principle": "동일 코드 두 화면 중 하나만 안 된다 → stale build 의심",
+      "detail": "flutter clean && flutter run으로 완전히 새로 빌드. print() 한 줄로 상태 확인이 추측 수정보다 빠름."
+    },
+    {
+      "principle": "SDK 내부 버그 결론은 거의 항상 오진단",
+      "detail": "외부 라이브러리 내부 버그보다 설정 오류, 타이밍 문제, 단순 실수가 진짜 원인일 확률이 훨씬 높음."
+    },
+    {
+      "principle": "Custom Token + Cloud Functions 호출 시 getIdToken(true) 필수",
+      "detail": "카카오/네이버 등 소셜 로그인 후 Functions 호출 직전 반드시 getIdToken(true)로 토큰 강제 갱신."
+    },
+    {
+      "principle": "GoRouter 네비게이션 구분",
+      "detail": "go() = 스택 전체 교체(로그인/로그아웃), push() = 스택에 추가(일반 이동), pushReplacement() = 현재만 교체 아래 스택 유지(결제→결과)"
+    },
+    {
+      "principle": "새 provider/widget 사용 시 import 즉시 확인",
+      "detail": "코드 작성 후 flutter analyze로 import 오류 사전 확인. import 누락은 렌더링 실패로 나타나 원인 찾기 어려움."
+    },
+    {
+      "principle": "hot restart는 flutter run 실행 중인 그 터미널에서만",
+      "detail": "새 PowerShell에서 R 입력하면 이전 명령 재실행됨. flutter run 로그가 흐르는 창에서 직접 r/R 입력."
+    }
+  ],
+  "architecture_notes": {
+    "createPass": "onRequest (수동 Bearer 토큰 검증) — onCall이 아님 주의",
+    "kakaoCustomToken": "onCall — 정상 작동",
+    "validatePass": "onCall — 정상 작동",
+    "flutter_nav": "결제완료→QR: pushReplacement, 홈→결제: push, 로그아웃→로그인: go"
   }
 }
