@@ -1,9 +1,9 @@
 {
-  "sessionCount": 8,
+  "sessionCount": 9,
   "lastSession": {
-    "startedAt": "2026-05-16T03:30:10.790Z",
+    "startedAt": "2026-05-16T07:47:48.681Z",
     "platform": "claude",
-    "level": "Dynamic"
+    "level": "Starter"
   },
   "project": {
     "name": "신안 패스",

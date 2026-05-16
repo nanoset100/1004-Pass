@@ -27,22 +27,26 @@ class _DriverLoginScreenState extends State<DriverLoginScreen> {
 
     setState(() => _isLoading = true);
     try {
+      // 1. 익명 로그인 먼저 (Firestore 읽기 권한 획득)
+      await FirebaseAuth.instance.signInAnonymously();
+
+      // 2. 기기 정보 조회 및 PIN 검증
       final snap = await FirebaseFirestore.instance
           .collection('driver_devices')
           .doc(deviceId)
           .get();
 
       if (!snap.exists || snap.data()?['pin'] != pin || snap.data()?['is_active'] != true) {
+        // PIN 불일치 시 익명 로그인 취소
+        await FirebaseAuth.instance.signOut();
         _showError('기기 ID 또는 PIN이 올바르지 않습니다.');
         return;
       }
 
-      // Firebase Anonymous 로그인 (기사 앱은 익명 인증 사용)
-      await FirebaseAuth.instance.signInAnonymously();
-
       final busRoute = snap.data()?['bus_route'] as String? ?? '';
       if (mounted) context.go('/scan/$busRoute/$deviceId');
     } catch (e) {
+      await FirebaseAuth.instance.signOut();
       _showError('로그인에 실패했습니다: $e');
     } finally {
       if (mounted) setState(() => _isLoading = false);
